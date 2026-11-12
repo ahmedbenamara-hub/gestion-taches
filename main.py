@@ -52,3 +52,4 @@ while choix != "0":
         print("Au revoir !")
     else:
         print("Option invalide, veuillez choisir 1, 2, 3 ou 0.")
+        # Auteurs : ahmed ben amara
