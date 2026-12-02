@@ -6,8 +6,14 @@ def ajouter_tache():
     if titre == "":
         print("Erreur : le titre ne peut pas être vide.")
     else:
-        taches.append(titre)
+        taches.append({"titre": titre, "terminee": False})
         print("Tâche ajoutée avec succès.")
+
+
+def etat(tache):
+    if tache["terminee"]:
+        return "Terminée"
+    return "À faire"
 
 
 def afficher_taches():
@@ -16,15 +22,15 @@ def afficher_taches():
     else:
         print("--- Liste des tâches ---")
         for i in range(len(taches)):
-            print(f"{i + 1}. {taches[i]}")
+            print(f"{i + 1}. [{etat(taches[i])}] {taches[i]['titre']}")
 
 
 def rechercher_tache():
     mot = input("Mot-clé à rechercher : ").strip().lower()
     trouve = False
     for i in range(len(taches)):
-        if mot in taches[i].lower():
-            print(f"{i + 1}. {taches[i]}")
+        if mot in taches[i]["titre"].lower():
+            print(f"{i + 1}. [{etat(taches[i])}] {taches[i]['titre']}")
             trouve = True
     if not trouve:
         print("Aucune tâche ne correspond à ce mot-clé.")
@@ -51,7 +57,7 @@ def modifier_tache():
     if titre == "":
         print("Erreur : le titre ne peut pas être vide.")
     else:
-        taches[i] = titre
+        taches[i]["titre"] = titre
         print("Tâche modifiée avec succès.")
 
 
@@ -59,12 +65,23 @@ def supprimer_tache():
     i = choisir_numero()
     if i == -1:
         return
-    confirmation = input(f"Supprimer « {taches[i]} » ? (o/n) : ").strip().lower()
+    confirmation = input(f"Supprimer « {taches[i]['titre']} » ? (o/n) : ").strip().lower()
     if confirmation == "o":
         taches.pop(i)
         print("Tâche supprimée.")
     else:
         print("Suppression annulée.")
+
+
+def terminer_tache():
+    i = choisir_numero()
+    if i == -1:
+        return
+    if taches[i]["terminee"]:
+        print("Cette tâche est déjà terminée.")
+    else:
+        taches[i]["terminee"] = True
+        print("Tâche marquée comme terminée.")
 
 
 def afficher_menu():
@@ -75,6 +92,7 @@ def afficher_menu():
     print("3. Rechercher")
     print("4. Modifier")
     print("5. Supprimer")
+    print("6. Marquer comme terminée")
     print("0. Quitter")
 
 
@@ -92,6 +110,8 @@ while choix != "0":
         modifier_tache()
     elif choix == "5":
         supprimer_tache()
+    elif choix == "6":
+        terminer_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
