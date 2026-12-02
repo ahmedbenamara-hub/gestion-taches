@@ -55,6 +55,18 @@ def modifier_tache():
         print("Tâche modifiée avec succès.")
 
 
+def supprimer_tache():
+    i = choisir_numero()
+    if i == -1:
+        return
+    confirmation = input(f"Supprimer « {taches[i]} » ? (o/n) : ").strip().lower()
+    if confirmation == "o":
+        taches.pop(i)
+        print("Tâche supprimée.")
+    else:
+        print("Suppression annulée.")
+
+
 def afficher_menu():
     print()
     print("=== GESTION DES TÂCHES ===")
@@ -62,6 +74,7 @@ def afficher_menu():
     print("2. Afficher")
     print("3. Rechercher")
     print("4. Modifier")
+    print("5. Supprimer")
     print("0. Quitter")
 
 
@@ -77,6 +90,8 @@ while choix != "0":
         rechercher_tache()
     elif choix == "4":
         modifier_tache()
+    elif choix == "5":
+        supprimer_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
